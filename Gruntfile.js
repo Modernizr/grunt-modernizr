@@ -2,19 +2,10 @@ module.exports = function(grunt) {
 
   grunt.loadNpmTasks('grunt-contrib-clean');
   grunt.loadNpmTasks('grunt-contrib-jshint');
-  grunt.loadNpmTasks('grunt-contrib-nodeunit');
-  grunt.loadNpmTasks('grunt-contrib-watch');
 
   // Project configuration.
   grunt.initConfig({
     clean: ["build"],
-    nodeunit: {
-      files: ['test/**/*.js']
-    },
-    watch: {
-      files: '<%= jshint.files %>',
-      tasks: 'default'
-    },
     jshint: {
       options: {
         curly: true,
@@ -48,8 +39,7 @@ module.exports = function(grunt) {
 
   // Default task.
   grunt.registerTask('default', [
-    'jshint'//,
-    //'nodeunit' // there is no test for now, nodeunit task break if there isn't
+    'jshint'
   ]);
 
 };
